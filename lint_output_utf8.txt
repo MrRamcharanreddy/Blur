@@ -1,0 +1,64 @@
+﻿
+> blur-syc@0.0.0 lint
+> eslint .
+
+
+C:\Users\aswit\OneDrive\Desktop\BLUR-SYC\src\components\Layout.jsx
+  6:10  error  'useIdentity' is defined but never used. Allowed unused vars must match /^[A-Z_]/u      no-unused-vars
+  7:10  error  'useNotification' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\aswit\OneDrive\Desktop\BLUR-SYC\src\components\OnboardingOverlay.jsx
+  1:27  error  'useEffect' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u     no-unused-vars
+
+C:\Users\aswit\OneDrive\Desktop\BLUR-SYC\src\components\PostCard.jsx
+  12:13  error  'profile' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\aswit\OneDrive\Desktop\BLUR-SYC\src\context\FirebasePostContext.jsx
+  36:13  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  34 |     useEffect(() => {
+  35 |         if (!user) {
+> 36 |             setLoading(false);
+     |             ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  37 |             return;
+  38 |         }
+  39 |  react-hooks/set-state-in-effect
+
+C:\Users\aswit\OneDrive\Desktop\BLUR-SYC\src\context\RadiusContext.jsx
+  5:14  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\aswit\OneDrive\Desktop\BLUR-SYC\src\context\ThemeContext.jsx
+  6:14  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\aswit\OneDrive\Desktop\BLUR-SYC\src\hooks\useGeolocation.js
+  16:13  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  14 |     useEffect(() => {
+  15 |         if (!navigator.geolocation) {
+> 16 |             setError(new Error('Geolocation is not supported by your browser'));
+     |             ^^^^^^^^ Avoid calling setState() directly within an effect
+  17 |             return;
+  18 |         }
+  19 |  react-hooks/set-state-in-effect
+  66:8   warning  React Hook useEffect has a missing dependency: 'options'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              react-hooks/exhaustive-deps
+
+C:\Users\aswit\OneDrive\Desktop\BLUR-SYC\src\pages\Home.jsx
+  18:13  error  'performAction' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+  19:29  error  'trackAction' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u    no-unused-vars
+  29:43  error  'createPost' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u     no-unused-vars
+
+Γ£û 13 problems (12 errors, 1 warning)
+

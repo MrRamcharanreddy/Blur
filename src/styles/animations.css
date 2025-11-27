@@ -1,0 +1,251 @@
+/* ===========================
+   ANIMATIONS
+   Neon Cyberpunk Effects
+   =========================== */
+
+/* === GLITCH EFFECT === */
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+
+  20% {
+    transform: translate(-2px, 2px);
+  }
+
+  40% {
+    transform: translate(-2px, -2px);
+  }
+
+  60% {
+    transform: translate(2px, 2px);
+  }
+
+  80% {
+    transform: translate(2px, -2px);
+  }
+
+  100% {
+    transform: translate(0);
+  }
+}
+
+@keyframes glitch-1 {
+  0% {
+    transform: translate(0);
+    opacity: 0.7;
+  }
+
+  10% {
+    transform: translate(-5px, 0);
+  }
+
+  20% {
+    transform: translate(5px, 0);
+  }
+
+  30% {
+    transform: translate(0);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translate(0);
+    opacity: 0;
+  }
+}
+
+@keyframes glitch-2 {
+  0% {
+    transform: translate(0);
+    opacity: 0.7;
+  }
+
+  15% {
+    transform: translate(5px, 0);
+  }
+
+  25% {
+    transform: translate(-5px, 0);
+  }
+
+  35% {
+    transform: translate(0);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translate(0);
+    opacity: 0;
+  }
+}
+
+.animate-glitch {
+  animation: glitch 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+.animate-glitch-1 {
+  animation: glitch-1 0.6s ease-in-out;
+}
+
+.animate-glitch-2 {
+  animation: glitch-2 0.6s ease-in-out;
+}
+
+/* === PULSING NEON GLOW === */
+@keyframes neon-pulse {
+  0%,
+  100% {
+    text-shadow:
+      0 0 10px currentColor,
+      0 0 20px currentColor;
+    filter: brightness(1);
+  }
+
+  50% {
+    text-shadow:
+      0 0 20px currentColor,
+      0 0 40px currentColor,
+      0 0 60px currentColor;
+    filter: brightness(1.3);
+  }
+}
+
+.animate-neon-pulse {
+  animation: neon-pulse 2s ease-in-out infinite;
+}
+
+/* === BORDER FLASH === */
+@keyframes border-flash {
+  0%,
+  100% {
+    border-color: var(--glass-border);
+    box-shadow: 0 0 0 rgba(0, 243, 255, 0);
+  }
+
+  50% {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 20px var(--neon-cyan-glow);
+  }
+}
+
+.animate-border-flash {
+  animation: border-flash 1s ease-in-out;
+}
+
+/* === FAB PULSE === */
+@keyframes fab-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+  }
+
+  50% {
+    box-shadow:
+      0 0 40px rgba(0, 243, 255, 0.8),
+      0 0 60px rgba(255, 0, 255, 0.4);
+  }
+}
+
+.animate-fab-pulse {
+  animation: fab-pulse 2s ease-in-out infinite;
+}
+
+/* === SLIDE IN === */
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.3s var(--ease-out-expo);
+}
+
+/* === FADE IN === */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-in-out;
+}
+
+/* === SCALE IN === */
+@keyframes scale-in {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s var(--ease-out-expo);
+}
+
+/* === COUNTDOWN PULSE === */
+@keyframes countdown-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-countdown-pulse {
+  animation: countdown-pulse 1s ease-in-out infinite;
+}
+
+/* === ALERT ROTATION === */
+@keyframes alert-slide {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  10%,
+  90% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.animate-alert-slide {
+  animation: alert-slide 5s ease-in-out;
+}
+
+/* === PROGRESS BAR FILL === */
+@keyframes progress-fill {
+  from {
+    width: 0%;
+  }
+}
+
+.animate-progress-fill {
+  animation: progress-fill 0.5s var(--ease-out-expo);
+}

@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blur-Syc | Anonymous Campus Social</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Blur-Syc Cyber-Noir Neon Palette */
+            --bg-primary: linear-gradient(135deg, #050505 0%, #0a0a0f 100%);
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --bg-card-hover: rgba(255, 255, 255, 0.06);
+            
+            /* Neon Cyberpunk Colors */
+            --primary: #00D4FF; /* Neon Cyan - Brand */
+            --primary-glow: rgba(0, 212, 255, 0.5);
+            --secondary: #FF006E; /* Neon Pink/Magenta */
+            --secondary-glow: rgba(255, 0, 110, 0.5);
+            --accent: #FFB800; /* Neon Yellow */
+            --accent-glow: rgba(255, 184, 0, 0.5);
+            --success: #39FF14; /* Neon Green */
+            --success-glow: rgba(57, 255, 20, 0.5);
+            
+            /* Clubhouse Influence - Clean Neutrals */
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.5);
+            
+            /* Midnight Mode - Gas Style */
+            --midnight-bg: linear-gradient(135deg, #2d0a4e 0%, #1a0033 100%);
+            --midnight-accent: #c77dff;
+            
+            /* Glassmorphism */
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-blur: 20px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'SF Pro Display', 'Segoe UI', sans-serif;
+            background: #000000;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Main Container */
+        .app-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding-bottom: 80px;
+        }
+
+        /* Header - Clubhouse Style Clean */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px 20px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -2px;
+            text-transform: lowercase;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            opacity: 0.6;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        /* Identity Toggle - Gas Style */
+        .identity-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .identity-toggle:hover {
+            background: var(--bg-card-hover);
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .identity-toggle.anonymous {
+            border-color: var(--secondary);
+            box-shadow: 0 0 15px var(--secondary-glow);
+        }
+
+        .identity-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        /* Radius Control - Vibrant */
+        .radius-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radius-badge {
+            padding: 6px 12px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .radius-badge:hover {
+            transform: scale(1.05);
+        }
+
+        /* Radius Dropdown */
+        .radius-dropdown {
+            position: absolute;
+            top: 60px;
+            right: 20px;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(var(--glass-blur));
+            border: 2px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 12px;
+            min-width: 240px;
+            display: none;
+            animation: slideDown 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .radius-dropdown.active {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .radius-option {
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 6px;
+            border: 1px solid transparent;
+        }
+
+        .radius-option:hover {
+            background: var(--bg-card);
+            border-color: var(--primary);
+        }
+
+        .radius-option.premium {
+            opacity: 0.6;
+            position: relative;
+        }
+
+        .radius-option.premium::after {
+            content: '🔒';
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .radius-label {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .radius-desc {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* Feed Tabs - Gas Style */
+        .feed-tabs {
+            display: flex;
+            gap: 8px;
+            padding: 0 20px;
+            overflow-x: auto;
+        }
+
+        .feed-tab {
+            padding: 8px 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .feed-tab.active {
+            color: var(--text-primary);
+        }
+
+        .feed-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px 3px 0 0;
+        }
+
+        /* Feed Content */
+        .feed {
+            padding: 20px;
+        }
+
+        /* Post Card - Cyber-Noir Style */
+        .post-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 16px;
+            backdrop-filter: blur(20px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .post-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .post-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(0, 212, 255, 0.03), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .post-card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+            box-shadow: 
+                0 0 30px rgba(0, 212, 255, 0.15),
+                0 8px 30px rgba(0, 0, 0, 0.5);
+            border-color: rgba(0, 212, 255, 0.4);
+        }
+
+        .post-card:hover::before,
+        .post-card:hover::after {
+            opacity: 1;
+        }
+
+        /* Post Header */
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .avatar.anonymous {
+            background: linear-gradient(135deg, var(--secondary), #8b5cf6);
+        }
+
+        .post-meta {
+            flex: 1;
+        }
+
+        .post-author {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            background: var(--success);
+            border-radius: 50%;
+            font-size: 10px;
+        }
+
+        .post-info {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Post Content */
+        .post-content {
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .post-image {
+            width: 100%;
+            border-radius: 12px;
+            margin-top: 12px;
+        }
+
+        /* Post Actions - Gas Style Vibrant */
+        .post-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+
+        .action-btn.hype {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: 1px solid var(--primary);
+            color: #ffffff;
+            font-weight: 700;
+            box-shadow: 
+                0 0 20px var(--primary-glow),
+                0 4px 15px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn.hype::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .action-btn.hype::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .action-btn.hype:hover {
+            box-shadow: 
+                0 0 30px var(--primary-glow),
+                0 6px 25px rgba(0, 0, 0, 0.5);
+            transform: translateY(-2px);
+            border-color: var(--secondary);
+        }
+
+        .action-btn.hype:hover::before {
+            opacity: 1;
+        }
+
+        .action-btn.hyped {
+            animation: hypePulse 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .action-btn.hyped::after {
+            width: 300px;
+            height: 300px;
+            opacity: 0;
+        }
+
+        @keyframes hypePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        /* Bottom Navigation - Clubhouse Clean */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(var(--glass-blur));
+            border-top: 1px solid var(--glass-border);
+            padding: 12px 0;
+            display: flex;
+            justify-content: space-around;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+        }
+
+        .nav-item.active {
+            color: var(--text-primary);
+        }
+
+        .nav-item.active .nav-icon {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px var(--primary-glow));
+        }
+
+        .nav-icon {
+            font-size: 24px;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* FAB - Neon Cyberpunk Style */
+        .fab {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 300;
+            color: #ffffff;
+            cursor: pointer;
+            box-shadow: 
+                0 0 30px var(--primary-glow),
+                0 8px 25px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fabPulse 3s infinite ease-in-out;
+            z-index: 99;
+        }
+
+        @keyframes fabPulse {
+            0%, 100% { 
+                box-shadow: 
+                    0 0 30px var(--primary-glow),
+                    0 8px 25px rgba(0, 0, 0, 0.4);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 50px rgba(255, 0, 110, 0.8),
+                    0 12px 40px rgba(255, 0, 110, 0.4);
+                transform: scale(1.05);
+            }
+        }
+
+        .fab:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 
+                0 0 50px var(--secondary-glow),
+                0 12px 40px rgba(0, 0, 0, 0.6);
+            border-color: var(--secondary);
+        }
+
+        .fab:active {
+            transform: scale(0.95) rotate(90deg);
+        }
+
+        /* Premium Modal - Gas Vibrant */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(10, 10, 15, 0.95), rgba(26, 26, 46, 0.95));
+            border: 2px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 32px;
+            max-width: 500px;
+            width: 100%;
+            backdrop-filter: blur(var(--glass-blur));
+            animation: slideUp 0.4s ease;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: none;
+            color: var(--text-primary);
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--bg-card-hover);
+            transform: rotate(90deg);
+        }
+
+        .premium-icon {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 16px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .modal-title {
+            font-size: 28px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        .premium-features {
+            margin-bottom: 24px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: start;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .feature-item:hover {
+            border-color: var(--primary);
+            background: var(--bg-card-hover);
+        }
+
+        .feature-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .feature-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .pricing-toggle {
+            display: flex;
+            gap: 8px;
+            background: var(--bg-card);
+            padding: 4px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .pricing-toggle-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pricing-toggle-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #000;
+        }
+
+        .price-display {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .price-amount {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .price-period {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        .price-original {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .cta-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 25px var(--accent-glow);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 35px var(--accent-glow);
+        }
+
+        .trust-signals {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 16px;
+        }
+
+        /* Midnight Mode Indicator */
+        .midnight-indicator {
+            position: fixed;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            display: none;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.5);
+            z-index: 99;
+            animation: slideDown 0.4s ease;
+        }
+
+        .midnight-indicator.active {
+            display: flex;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .header {
+                padding: 12px 16px;
+            }
+
+            .feed {
+                padding: 16px;
+            }
+
+            .modal-content {
+                padding: 24px;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <div class="logo">blur-syc</div>
+                <div class="header-actions">
+                    <div class="identity-toggle" id="identityToggle">
+                        <span class="identity-label" id="identityLabel">Real</span>
+                        <span id="identityIcon">👤</span>
+                    </div>
+                    <div class="radius-control">
+                        <div class="radius-badge" id="radiusBadge">1km</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Radius Dropdown -->
+            <div class="radius-dropdown" id="radiusDropdown">
+                <div class="radius-option" data-radius="500">
+                    <div class="radius-label">500m</div>
+                    <div class="radius-desc">Dorm/Hostel Only</div>
+                </div>
+                <div class="radius-option" data-radius="1000">
+                    <div class="radius-label">1km</div>
+                    <div class="radius-desc">Campus-Wide</div>
+                </div>
+                <div class="radius-option" data-radius="3000">
+                    <div class="radius-label">3km</div>
+                    <div class="radius-desc">Neighborhood</div>
+                </div>
+                <div class="radius-option" data-radius="5000">
+                    <div class="radius-label">5km</div>
+                    <div class="radius-desc">City-Wide (Free Max)</div>
+                </div>
+                <div class="radius-option premium" data-radius="10000">
+                    <div class="radius-label">10km</div>
+                    <div class="radius-desc">Extended (Premium)</div>
+                </div>
+                <div class="radius-option premium" data-radius="custom">
+                    <div class="radius-label">Custom</div>
+                    <div class="radius-desc">Set Your Own (Premium Plus)</div>
+                </div>
+            </div>
+
+            <div class="feed-tabs">
+                <button class="feed-tab active">For You</button>
+                <button class="feed-tab">Nearby</button>
+                <button class="feed-tab">Trending</button>
+            </div>
+        </header>
+
+        <!-- Midnight Mode Indicator -->
+        <div class="midnight-indicator" id="midnightIndicator">
+            <span>🌙</span>
+            <span>Midnight Mode Active</span>
+        </div>
+
+        <!-- Feed -->
+        <main class="feed">
+            <!-- Post 1 -->
+            <article class="post-card">
+                <div class="post-header">
+                    <div class="avatar">R</div>
+                    <div class="post-meta">
+                        <div class="post-author">
+                            Rohan Kumar
+                            <span class="verified-badge">✓</span>
+                        </div>
+                        <div class="post-info">
+                            <span>450m away</span>
+                            <span>•</span>
+                            <span>30m ago</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="post-content">
+                    Anyone up for a late-night study session at the library? Need to finish CS assignment before tomorrow! ☕📚
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn hype" onclick="hypePost(this)">
+                        <span>⚡</span>
+                        <span>23</span>
+                    </button>
+                    <button class="action-btn">
+                        <span>💬</span>
+                        <span>5</span>
+                    </button>
+                    <button class="action-btn">
+                        <span>🔄</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Post 2 - Anonymous -->
+            <article class="post-card">
+                <div class="post-header">
+                    <div class="avatar anonymous">👻</div>
+                    <div class="post-meta">
+                        <div class="post-author">
+                            Anonymous 2M
+                        </div>
+                        <div class="post-info">
+                            <span>890m away</span>
+                            <span>•</span>
+                            <span>2h ago</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="post-content">
+                    Confession: I've been secretly crushing on someone from my stats class for 2 months now. Should I make a move? 💭
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn hype" onclick="hypePost(this)">
+                        <span>⚡</span>
+                        <span>67</span>
+                    </button>
+                    <button class="action-btn">
+                        <span>💬</span>
+                        <span>18</span>
+                    </button>
+                    <button class="action-btn">
+                        <span>🔄</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Post 3 - With Image -->
+            <article class="post-card">
+                <div class="post-header">
+                    <div class="avatar">A</div>
+                    <div class="post-meta">
+                        <div class="post-author">
+                            Aisha Patel
+                            <span class="verified-badge">✓</span>
+                        </div>
+                        <div class="post-info">
+                            <span>320m away</span>
+                            <span>•</span>
+                            <span>4h ago</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="post-content">
+                    Sunset from the rooftop hits different 🌅
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600" alt="Sunset" class="post-image">
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn hype" onclick="hypePost(this)">
+                        <span>⚡</span>
+                        <span>142</span>
+                    </button>
+                    <button class="action-btn">
+                        <span>💬</span>
+                        <span>12</span>
+                    </button>
+                    <button class="action-btn">
+                        <span>🔄</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Post 4 -->
+            <article class="post-card">
+                <div class="post-header">
+                    <div class="avatar">V</div>
+                    <div class="post-meta">
+                        <div class="post-author">
+                            Vikram Singh
+                            <span class="verified-badge">✓</span>
+                        </div>
+                        <div class="post-info">
+                            <span>1.2km away</span>
+                            <span>•</span>
+                            <span>6h ago</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="post-content">
+                    Starting a new startup focused on AI-powered education. Looking for co-founders who are passionate about edtech! 🚀
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn hype" onclick="hypePost(this)">
+                        <span>⚡</span>
+                        <span>89</span>
+                    </button>
+                    <button class="action-btn">
+                        <span>💬</span>
+                        <span>34</span>
+                    </button>
+                    <button class="action-btn">
+                        <span>🔄</span>
+                    </button>
+                </div>
+            </article>
+        </main>
+
+        <!-- FAB -->
+        <button class="fab" onclick="showModal()">+</button>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label">Home</div>
+            </button>
+            <button class="nav-item" onclick="toggleMidnight()">
+                <div class="nav-icon">🌙</div>
+                <div class="nav-label">Midnight</div>
+            </button>
+            <button class="nav-item">
+                <div class="nav-icon">🔥</div>
+                <div class="nav-label">Trending</div>
+            </button>
+            <button class="nav-item">
+                <div class="nav-icon">🗺️</div>
+                <div class="nav-label">Map</div>
+            </button>
+            <button class="nav-item">
+                <div class="nav-icon">👤</div>
+                <div class="nav-label">Profile</div>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Premium Modal -->
+    <div class="modal" id="premiumModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="hideModal()">×</button>
+            <div class="premium-icon">👑</div>
+            <h2 class="modal-title">Connect City-Wide</h2>
+            <p class="modal-subtitle">Unlock custom radius and connect across your entire metro area</p>
+
+            <div class="premium-features">
+                <div class="feature-item">
+                    <div class="feature-icon">📍</div>
+                    <div class="feature-text">
+                        <div class="feature-title">Custom Radius up to 10km</div>
+                        <div class="feature-desc">Connect across entire metro area</div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">👻</div>
+                    <div class="feature-text">
+                        <div class="feature-title">Ghost Mode</div>
+                        <div class="feature-desc">Browse invisibly, reveal when ready</div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-text">
+                        <div class="feature-title">Analytics Dashboard</div>
+                        <div class="feature-desc">See who views your posts and when</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pricing-toggle">
+                <button class="pricing-toggle-btn" id="monthlyBtn" onclick="togglePricing('monthly')">Monthly</button>
+                <button class="pricing-toggle-btn active" id="annualBtn" onclick="togglePricing('annual')">Annual</button>
+            </div>
+
+            <div class="price-display">
+                <div class="price-amount">₹<span id="priceAmount">333</span></div>
+                <div class="price-period">/month</div>
+                <div class="price-original" id="priceOriginal">Save 33% with annual plan</div>
+            </div>
+
+            <button class="cta-btn">Go Premium</button>
+
+            <div class="trust-signals">
+                Cancel anytime • 14-day money-back guarantee • 12,847 members
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Identity Toggle
+        let isAnonymous = false;
+        const identityToggle = document.getElementById('identityToggle');
+        const identityLabel = document.getElementById('identityLabel');
+        const identityIcon = document.getElementById('identityIcon');
+
+        identityToggle.addEventListener('click', () => {
+            isAnonymous = !isAnonymous;
+            if (isAnonymous) {
+                identityToggle.classList.add('anonymous');
+                identityLabel.textContent = 'Anon';
+                identityIcon.textContent = '👻';
+            } else {
+                identityToggle.classList.remove('anonymous');
+                identityLabel.textContent = 'Real';
+                identityIcon.textContent = '👤';
+            }
+        });
+
+        // Radius Control
+        const radiusBadge = document.getElementById('radiusBadge');
+        const radiusDropdown = document.getElementById('radiusDropdown');
+
+        radiusBadge.addEventListener('click', () => {
+            radiusDropdown.classList.toggle('active');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.radius-control') && !e.target.closest('.radius-dropdown')) {
+                radiusDropdown.classList.remove('active');
+            }
+        });
+
+        // Radius Selection
+        document.querySelectorAll('.radius-option').forEach(option => {
+            option.addEventListener('click', () => {
+                const radius = option.dataset.radius;
+                const isPremium = option.classList.contains('premium');
+                
+                if (isPremium) {
+                    showModal();
+                } else {
+                    const label = option.querySelector('.radius-label').textContent;
+                    radiusBadge.textContent = label;
+                    radiusDropdown.classList.remove('active');
+                }
+            });
+        });
+
+        // Hype Button
+        function hypePost(button) {
+            button.classList.add('hyped');
+            const countSpan = button.querySelector('span:last-child');
+            let count = parseInt(countSpan.textContent);
+            countSpan.textContent = count + 1;
+            
+            setTimeout(() => {
+                button.classList.remove('hyped');
+            }, 600);
+        }
+
+        // Midnight Mode
+        let isMidnight = false;
+        function toggleMidnight() {
+            isMidnight = !isMidnight;
+            const indicator = document.getElementById('midnightIndicator');
+            const body = document.body;
+            
+            if (isMidnight) {
+                indicator.classList.add('active');
+                body.style.background = 'linear-gradient(135deg, #2d0a4e 0%, #1a0033 100%)';
+            } else {
+                indicator.classList.remove('active');
+                body.style.background = 'linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%)';
+            }
+        }
+
+        // Modal Controls
+        function showModal() {
+            document.getElementById('premiumModal').classList.add('active');
+        }
+
+        function hideModal() {
+            document.getElementById('premiumModal').classList.remove('active');
+        }
+
+        // Pricing Toggle
+        function togglePricing(plan) {
+            const monthlyBtn = document.getElementById('monthlyBtn');
+            const annualBtn = document.getElementById('annualBtn');
+            const priceAmount = document.getElementById('priceAmount');
+            const priceOriginal = document.getElementById('priceOriginal');
+
+            if (plan === 'monthly') {
+                monthlyBtn.classList.add('active');
+                annualBtn.classList.remove('active');
+                priceAmount.textContent = '399';
+                priceOriginal.innerHTML = '<s>₹499</s> per month';
+            } else {
+                monthlyBtn.classList.remove('active');
+                annualBtn.classList.add('active');
+                priceAmount.textContent = '333';
+                priceOriginal.textContent = 'Save 33% with annual plan';
+            }
+        }
+
+        // Feed Tab Switching
+        document.querySelectorAll('.feed-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.feed-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+
+        // Bottom Nav Active State
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

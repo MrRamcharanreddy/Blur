@@ -1,0 +1,146 @@
+/* ===========================
+   BLUR-SYC DESIGN SYSTEM
+   Neon Cyberpunk & Tactical Glassmorphism
+   =========================== */
+
+:root {
+  /* === COLOR PALETTE === */
+  /* Backgrounds */
+  --bg-core: #000000;
+  --bg-midnight: #05000a;
+  --bg-panel: rgba(0, 0, 0, 0.8);
+
+  /* Neon Accents */
+  --neon-cyan: #00f3ff;
+  --neon-cyan-dim: rgba(0, 243, 255, 0.2);
+  --neon-cyan-glow: rgba(0, 243, 255, 0.6);
+
+  --neon-fuchsia: #ff00ff;
+  --neon-fuchsia-dim: rgba(255, 0, 255, 0.2);
+  --neon-fuchsia-glow: rgba(255, 0, 255, 0.6);
+
+  --neon-lime: #39ff14;
+  --neon-lime-glow: rgba(57, 255, 20, 0.6);
+
+  /* Primary & Secondary (for gradients) */
+  --primary: #00f3ff;
+  --secondary: #ff00ff;
+  --accent: #ffcc00;
+  --accent-neon: #39ff14;
+
+  /* Alerts */
+  --alert-yellow: #ffcc00;
+  --alert-red: #ff0033;
+
+  /* === GLASSMORPHISM === */
+  --glass-bg: rgba(0, 0, 0, 0.4);
+  --glass-panel: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-hover: rgba(0, 243, 255, 0.3);
+  --glass-blur: 12px;
+
+  /* === TEXT === */
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-muted: rgba(255, 255, 255, 0.4);
+
+  /* === SHADOWS === */
+  --shadow-neon: 0 0 20px rgba(0, 243, 255, 0.3);
+  --shadow-glow: 0 0 30px rgba(255, 0, 255, 0.2);
+
+  /* === TYPOGRAPHY === */
+  --font-header: 'Fira Code', 'Courier New', monospace;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* === SPACING (4-point scale) === */
+  --spacing-micro: 0.5rem;
+  /* 8px - gap-2 */
+  --spacing-small: 1rem;
+  /* 16px - p-4, px-4 */
+  --spacing-medium: 1.25rem;
+  /* 20px - p-5 */
+  --spacing-macro: 1.5rem;
+  /* 24px - space-y-6 */
+  --spacing-large: 2rem;
+  /* 32px */
+
+  /* === BORDER RADIUS === */
+  --radius-small: 0.5rem;
+  /* 8px - rounded-lg */
+  --radius-medium: 0.75rem;
+  /* 12px - rounded-xl */
+  --radius-large: 1rem;
+  /* 16px - rounded-2xl */
+  --radius-full: 9999px;
+  /* rounded-full */
+
+  /* === TRANSITIONS === */
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-glitch: steps(2, end);
+  --transition-fast: 150ms var(--ease-out-expo);
+  --transition-base: 300ms var(--ease-out-expo);
+  --transition-slow: 500ms var(--ease-out-expo);
+}
+
+/* === MIDNIGHT MODE === */
+.midnight-mode {
+  --bg-core: #05000a;
+  --neon-cyan: rgba(0, 243, 255, 0.3);
+  /* Dimmed */
+  --neon-fuchsia: #ff00ff;
+  /* Boosted */
+}
+
+/* === GLOBAL UTILITIES === */
+
+/* Grid & Container */
+.container-blur-syc {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  /* px-4 - 16px horizontal margin */
+}
+
+/* Card/Panel Base */
+.panel {
+  background: var(--glass-panel);
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-large);
+  /* 16px */
+  padding: var(--spacing-medium);
+  /* 20px */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  transition: all var(--transition-base);
+}
+
+.panel:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--shadow-neon);
+}
+
+/* Spacing Utilities */
+.space-y-micro > * + * {
+  margin-top: var(--spacing-micro);
+}
+
+.space-y-macro > * + * {
+  margin-top: var(--spacing-macro);
+}
+
+/* Text Glow Effects */
+.text-glow-cyan {
+  text-shadow: 0 0 10px var(--neon-cyan-glow);
+}
+
+.text-glow-fuchsia {
+  text-shadow: 0 0 10px var(--neon-fuchsia-glow);
+}
+
+/* Neon Border */
+.border-neon {
+  border: 1px solid var(--neon-cyan);
+  box-shadow:
+    0 0 10px var(--neon-cyan-glow),
+    inset 0 0 10px var(--neon-cyan-dim);
+}
