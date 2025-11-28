@@ -12,35 +12,66 @@ const SecretRooms = () => {
   const navigate = useNavigate();
   const [isCreating, setIsCreating] = useState(false);
   const [showPremiumModal, setShowPremiumModal] = useState(false);
+  const [actionLoading, setActionLoading] = useState(null); // 'create' or roomId
 
-  const handleJoin = roomId => {
-    if (joinRoom(roomId)) {
-      navigate(`/room/${roomId}`);
+  const handleJoin = async roomId => {
+    if (actionLoading) return;
+    setActionLoading(roomId);
+    try {
+      const ok = await joinRoom(roomId);
+      if (ok) {
+        navigate(`/room/${roomId}`);
+      } else {
+        toast.error('Failed to join room');
+      }
+    } catch (err) {
+      toast.error('Failed to join room');
+    } finally {
+      setActionLoading(null);
     }
   };
 
-  const handleCreateRoom = e => {
+  const handleCreateRoom = async e => {
     e.preventDefault();
-    const roomName = e.target.roomName.value;
-    const isPremiumRoom = e.target.isPremium?.checked;
+    const form = new FormData(e.target);
+    const roomName = (form.get('roomName') || '').toString().trim();
+    const isPremiumRoom = form.get('isPremium') !== null;
 
     if (isPremiumRoom && !profile?.isPremium) {
       setShowPremiumModal(true);
       return;
     }
 
-    if (roomName.trim()) {
-      createNewRoom(roomName, isPremiumRoom ? 'premium' : 'basic');
-      setIsCreating(false);
+    if (!roomName) return;
+
+    setActionLoading('create');
+    try {
+      const newRoom = await createNewRoom(roomName, isPremiumRoom ? 'premium' : 'basic');
       toast.success('Room created successfully!');
+      setIsCreating(false);
+      if (newRoom?.id) {
+        navigate(`/room/${newRoom.id}`);
+      }
+    } catch (err) {
+      toast.error('Unable to create room');
+    } finally {
+      setActionLoading(null);
     }
   };
 
   const formatTimeLeft = expiresAt => {
-    const diff = new Date(expiresAt) - new Date();
-    const minutes = Math.floor(diff / 60000);
+    const diffMs = new Date(expiresAt) - Date.now();
+    if (isNaN(diffMs) || diffMs <= 0) return '0m';
+    const minutes = Math.floor(diffMs / 60000);
+    if (minutes >= 60) {
+      const hrs = Math.floor(minutes / 60);
+      const rem = minutes % 60;
+      return rem === 0 ? `${hrs}h` : `${hrs}h ${rem}m`;
+    }
     return `${minutes}m`;
   };
+
+  const list = Array.isArray(rooms) ? rooms : [];
 
   return (
     <div className="min-h-screen p-4 pb-24 pt-6">
@@ -119,9 +150,10 @@ const SecretRooms = () => {
               </button>
               <button
                 type="submit"
-                className="flex-1 py-3.5 bg-gradient-to-r from-[var(--secondary)] to-[#D9005B] text-white rounded-xl font-bold hover:scale-[1.02] transition-transform shadow-lg"
+                disabled={actionLoading === 'create'}
+                className="flex-1 py-3.5 bg-gradient-to-r from-[var(--secondary)] to-[#D9005B] text-white rounded-xl font-bold hover:scale-[1.02] transition-transform shadow-lg disabled:opacity-50"
               >
-                Create Room
+                {actionLoading === 'create' ? 'Creating...' : 'Create Room'}
               </button>
             </div>
           </form>
@@ -130,7 +162,7 @@ const SecretRooms = () => {
 
       {/* Room List */}
       <div className="space-y-4">
-        {rooms.length === 0 ? (
+        {list.length === 0 ? (
           <div className="text-center py-16 px-6">
             <div className="bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[24px] p-8 flex flex-col items-center">
               <div className="w-20 h-20 rounded-full bg-[rgba(255,255,255,0.03)] flex items-center justify-center mb-6 animate-pulse-slow">
@@ -143,11 +175,14 @@ const SecretRooms = () => {
             </div>
           </div>
         ) : (
-          rooms.map(room => (
-            <div
+          list.map(room => (
+            <button
               key={room.id}
+              type="button"
               onClick={() => handleJoin(room.id)}
-              className="bg-[var(--glass-bg)] backdrop-blur-xl border border-[var(--glass-border)] rounded-[24px] p-6 hover:border-[var(--secondary)] hover:shadow-[0_0_25px_rgba(255,0,110,0.2)] transition-all cursor-pointer group relative overflow-hidden"
+              disabled={!!actionLoading}
+              aria-label={`Join ${room.name}`}
+              className="bg-[var(--glass-bg)] backdrop-blur-xl border border-[var(--glass-border)] rounded-[24px] p-6 hover:border-[var(--secondary)] hover:shadow-[0_0_25px_rgba(255,0,110,0.2)] transition-all cursor-pointer group relative overflow-hidden text-left"
             >
               {/* Background Gradient on Hover */}
               <div className="absolute inset-0 bg-gradient-to-r from-[var(--secondary)]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
@@ -187,7 +222,7 @@ const SecretRooms = () => {
               <div className="absolute bottom-6 right-6 bg-white/10 p-2 rounded-full opacity-0 group-hover:opacity-100 transform translate-x-4 group-hover:translate-x-0 transition-all duration-300">
                 <ArrowRight className="text-white" size={20} />
               </div>
-            </div>
+            </button>
           ))
         )}
       </div>
